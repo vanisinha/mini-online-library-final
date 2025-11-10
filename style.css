@@ -1,0 +1,89 @@
+/* General Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    min-height: 100vh;
+}
+
+/* Headings */
+h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Cards */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* Navbar Brand */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Buttons */
+button {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+button:hover {
+    transform: scale(1.03);
+}
+
+/* Table Styling */
+table th, table td {
+    vertical-align: middle !important;
+}
+.table-hover tbody tr:hover {
+    background-color: #e2f0ff;
+}
+
+/* Forms */
+input, textarea {
+    border-radius: 8px;
+}
+
+/* Login Section Centering */
+#loginSection {
+    max-width: 400px;
+    margin: auto;
+    margin-top: 120px;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Login Input Groups */
+.input-group-text {
+    background-color: #f0f2f5;
+    border-radius: 8px 0 0 8px;
+}
+
+/* Dashboard Cards */
+.card.text-white.bg-success, .card.text-white.bg-warning {
+    padding: 25px;
+    font-size: 1.2rem;
+    border-radius: 15px;
+}
+
+/* Add some spacing for sections */
+#addResourceSection, #resourceListSection {
+    margin-top: 60px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

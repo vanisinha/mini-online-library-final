@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - Mini Online Library</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>
+// require login
+const user = JSON.parse(localStorage.getItem("user"));
+if (!user) window.location.href = "login.html";
+</script>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Mini Online Library</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="add_resource.html"><i class="fa-solid fa-plus"></i> Add Resource</a></li>
+        <li class="nav-item"><a class="nav-link" href="view_resources.html"><i class="fa-solid fa-list"></i> View Resources</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" id="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Dashboard -->
+<div class="container mt-5">
+  <div class="card shadow-lg p-5 mx-auto" style="max-width: 800px;">
+    <h2 class="text-center mb-4"><i class="fa-solid fa-house"></i> Dashboard</h2>
+    <p class="text-center text-muted">Welcome, <strong id="username"></strong></p>
+
+    <div class="row text-center mb-4">
+      <div class="col-md-6">
+        <div class="card bg-light border-0 shadow-sm p-3">
+          <h4><i class="fa-solid fa-book-open text-primary"></i></h4>
+          <h5 id="totalResources">0</h5>
+          <p class="text-muted">Total Resources</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card bg-light border-0 shadow-sm p-3">
+          <h4><i class="fa-solid fa-star text-warning"></i></h4>
+          <h5 id="favoriteCount">0</h5>
+          <p class="text-muted">Favorites</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-grid gap-3">
+      <a href="add_resource.html" class="btn btn-success btn-lg"><i class="fa-solid fa-plus"></i> Add New Resource</a>
+      <a href="view_resources.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-list"></i> View All Resources</a>
+      <a href="#" class="btn btn-secondary btn-lg" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById("username").textContent = user.name || user.email || "User";
+
+document.getElementById("logout").addEventListener("click", ()=>{ localStorage.removeItem("user"); localStorage.removeItem("token"); window.location.href="login.html"; });
+document.getElementById("logoutBtn").addEventListener("click", ()=>{ localStorage.removeItem("user"); localStorage.removeItem("token"); window.location.href="login.html"; });
+
+async function loadDashboardStats() {
+  try{
+    const token = localStorage.getItem("token");
+    if (!token) return window.location.href = "login.html";
+
+    const res = await fetch(`http://localhost:3000/get-resources`, {
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+
+    if (res.status === 401 || res.status === 403) {
+      alert("Session expired. Please log in again.");
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      return window.location.href = "login.html";
+    }
+
+    const data = await res.json();
+    document.getElementById("totalResources").textContent = Array.isArray(data) ? data.length : 0;
+    document.getElementById("favoriteCount").textContent = Array.isArray(data) ? data.filter(r => r.favorite).length : 0;
+  } catch(err){ console.error(err); }
+}
+
+window.onload = loadDashboardStats;
+</script>
+</body>
+</html>
